@@ -137,10 +137,10 @@ dialog::backdrop{background:rgba(20,19,17,.55)}
 #toc .pg{opacity:.6;white-space:nowrap;font-variant-numeric:tabular-nums}
 #toc .empty{opacity:.6;padding:10px 2px}
 
-/* landing screen: the handwritten title photo is the header; the typed title stays for screen readers */
+/* landing screen: the book cover art is the header, in its own colours; the typed title stays for screen readers */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .landing{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;background:var(--paper);overflow:auto}
-.landing img{display:block;flex:none;width:100%;height:60%;object-fit:cover;object-position:64% 50%;opacity:1}
+.landing img{display:block;flex:none;width:100%;height:60%;object-fit:cover;object-position:50% 50%;opacity:1;filter:none}
 .landing .words{max-width:34em;margin:auto;padding:22px clamp(20px,5%,48px)}
 .landing h1{font-weight:500;font-size:clamp(26px,3.4vw,42px);margin:0 0 6px;line-height:1.1}
 .landing .by{margin:0 0 18px;opacity:.75;font-size:17px}
@@ -446,7 +446,7 @@ const flash = t => { const n = $('notice'), was = n.textContent; n.textContent =
 function cover(){
   const img = 'header.jpg';
   const el = $('book'); el.classList.remove('one', 'editing'); el.classList.add('text', 'cover');
-  el.innerHTML = `<div class="landing">${img ? `<img alt="Two Hundred and Fifty by Charles E. Stern, handwritten" src="${img}">` : ''}<div class="words"><h1 class="vh">${document.title.split(' — ')[0]}</h1><p class="by vh">${document.title.split(' — ')[1] || ''}</p><p class="blurb">A handwritten journal of poems. Read the finished poems the way they sit on the page or as clean text, or look at the photographed pages, in any order you like.</p><div class="go"><button id="begin">Start at the beginning</button><button id="anyw">Open anywhere</button><button class="link" id="howto">How to read this book</button></div></div></div>`;
+  el.innerHTML = `<div class="landing">${img ? `<img alt="Book cover: a large 250 made of handwritten lines from the poems, above the handwritten words Two Hundred and Fifty by Charles E. Stern" src="${img}">` : ''}<div class="words"><h1 class="vh">${document.title.split(' — ')[0]}</h1><p class="by vh">${document.title.split(' — ')[1] || ''}</p><p class="blurb">A handwritten journal of poems. Read the finished poems the way they sit on the page or as clean text, or look at the photographed pages, in any order you like.</p><div class="go"><button id="begin">Start at the beginning</button><button id="anyw">Open anywhere</button><button class="link" id="howto">How to read this book</button></div></div></div>`;
   $('where').textContent = 'cover';
   ['through', 'edits', 'size', 'revs', 'makePost'].forEach(i => $(i).hidden = true);
   $('begin').onclick = () => { order = 'book'; sel.value = 'book'; buildSeq(); pos = 0; show(); };
